@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORION AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b13;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #202b40;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;letter-spacing:3px;color:#8dbbff}
+.status{font-size:12px;color:#65e5ae}
+main{max-width:650px;margin:auto;padding:22px}
+.core{width:145px;height:145px;margin:35px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#354d91,#111a39 55%,#080b13 72%);box-shadow:0 0 45px #416bd966;animation:pulse 3s infinite}
+.core span{font-size:36px;color:#b9d5ff}
+@keyframes pulse{50%{box-shadow:0 0 65px #527effaa;transform:scale(1.04)}}
+h1{text-align:center;font-size:25px}
+.subtitle{text-align:center;color:#8998b5;font-size:14px}
+.panel{background:#101727;border:1px solid #26334c;border-radius:16px;padding:16px;margin-top:22px}
+#messages{height:260px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px;border-radius:12px;max-width:88%;line-height:1.5;font-size:14px}
+.bot{background:#1b2a46;align-self:flex-start}
+.user{background:#344c82;align-self:flex-end}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;background:#080e1b;color:white;border:1px solid #34445f;border-radius:10px;padding:13px}
+button{background:#527de0;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.module{background:#151f32;border:1px solid #283956;padding:14px;border-radius:12px;font-size:13px}
+footer{text-align:center;color:#66738d;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ORION AI</div>
+<div class="status">● SISTEMA INICIAL</div>
+</header>
+<main>
+<div class="core"><span>✧</span></div>
+<h1>Olá, sou a ORION.</h1>
+<p class="subtitle">Sua inteligência artificial pessoal está começando.</p>
+<section class="panel">
+<strong>Central de conversação</strong>
+<div id="messages">
+<div class="msg bot">Olá! Estou pronta para começar nossa jornada. Ainda estou na minha versão inicial.</div>
+</div>
+<div class="controls">
+<input id="question" placeholder="Converse comigo..." />
+<button onclick="send()">Enviar</button>
+</div>
+</section>
+<section class="panel">
+<strong>Meus departamentos</strong>
+<div class="modules" style="margin-top:14px">
+<div class="module">🧠 ORION CORE</div>
+<div class="module">💾 ORION MEMORY</div>
+<div class="module">🎙️ ORION VOICE</div>
+<div class="module">🤖 ORION AGENTS</div>
+<div class="module">⚙️ ORION DEV</div>
+<div class="module">🔬 ORION LAB</div>
+<div class="module">🚀 ORION EVOLVE</div>
+<div class="module">📊 ORION ADS</div>
+</div>
+</section>
+</main>
+<footer>ORION AI • VERSÃO 0.1 • PROTÓTIPO</footer>
+<script>
+function send(){
+const input=document.getElementById('question');
+const area=document.getElementById('messages');
+const value=input.value.trim();
+if(!value)return;
+const user=document.createElement('div');
+user.className='msg user';
+user.textContent=value;
+area.appendChild(user);
+const bot=document.createElement('div');
+bot.className='msg bot';
+bot.textContent='Recebi sua mensagem! Meu cérebro de IA ainda será conectado. Estou em construção.';
+area.appendChild(bot);
+input.value='';
+area.scrollTop=area.scrollHeight;
+}
+</script>
+</body>
+</html>
