@@ -4,83 +4,362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORION AI</title>
+<meta name="theme-color" content="#050713">
+<title>ORION AI 2.0</title>
 <style>
+:root {
+  --bg:#050713;
+  --panel:#0c1225;
+  --panel2:#111b34;
+  --blue:#48aaff;
+  --purple:#9b70ff;
+  --text:#eaf2ff;
+  --muted:#8190ad;
+  --line:#202d4b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080b13;color:#eef3ff;font-family:Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #202b40;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;letter-spacing:3px;color:#8dbbff}
-.status{font-size:12px;color:#65e5ae}
-main{max-width:650px;margin:auto;padding:22px}
-.core{width:145px;height:145px;margin:35px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#354d91,#111a39 55%,#080b13 72%);box-shadow:0 0 45px #416bd966;animation:pulse 3s infinite}
-.core span{font-size:36px;color:#b9d5ff}
-@keyframes pulse{50%{box-shadow:0 0 65px #527effaa;transform:scale(1.04)}}
-h1{text-align:center;font-size:25px}
-.subtitle{text-align:center;color:#8998b5;font-size:14px}
-.panel{background:#101727;border:1px solid #26334c;border-radius:16px;padding:16px;margin-top:22px}
-#messages{height:260px;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.msg{padding:12px;border-radius:12px;max-width:88%;line-height:1.5;font-size:14px}
-.bot{background:#1b2a46;align-self:flex-start}
-.user{background:#344c82;align-self:flex-end}
-.controls{display:flex;gap:8px;margin-top:12px}
-input{flex:1;min-width:0;background:#080e1b;color:white;border:1px solid #34445f;border-radius:10px;padding:13px}
-button{background:#527de0;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.module{background:#151f32;border:1px solid #283956;padding:14px;border-radius:12px;font-size:13px}
-footer{text-align:center;color:#66738d;font-size:11px;padding:25px}
+body {
+  margin:0;background:
+  radial-gradient(ellipse at 50% -20%,#172b57 0%,transparent 55%),
+  var(--bg);
+  color:var(--text);font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;background:#080d1c;border-right:1px solid var(--line);
+  padding:25px 16px;display:flex;flex-direction:column;gap:25px;
+}
+.brand{font-size:24px;font-weight:900;letter-spacing:4px;color:#8dcaff}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:7px}
+.nav{display:grid;gap:9px}
+.nav button{
+  background:transparent;border:1px solid transparent;color:#9aaac8;
+  padding:13px;border-radius:11px;text-align:left;
+}
+.nav button.active,.nav button:hover{
+  background:#14213e;border-color:#294b7d;color:white;
+}
+.status{margin-top:auto;font-size:12px;color:#65e6b2;line-height:2}
+main{flex:1;min-width:0;padding:25px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar h2{font-size:17px;letter-spacing:2px;margin:0}
+.pill{font-size:10px;color:#72e6ba;border:1px solid #28634f;padding:7px 10px;border-radius:30px}
+.page{display:none;max-width:1050px;margin:0 auto}
+.page.active{display:block}
+.hero{text-align:center;padding:22px 0 12px}
+.orb{
+  width:165px;height:165px;margin:5px auto 22px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 40% 35%,#a9d9ff,#3978db 17%,#172b69 43%,#080d22 70%);
+  box-shadow:0 0 35px #287eff66,0 0 90px #704cff33;
+  animation:float 4s ease-in-out infinite;
+}
+.orb:before,.orb:after{
+  content:"";position:absolute;inset:-12px;border-radius:50%;
+  border:1px solid #55aaff88;transform:rotateX(65deg);
+}
+.orb:after{inset:-22px;border-color:#9b70ff66;transform:rotateY(65deg)}
+.orb span{font-size:47px;text-shadow:0 0 20px white}
+@keyframes float{50%{transform:translateY(-8px);box-shadow:0 0 55px #287eff99,0 0 110px #704cff55}}
+.hero h1{font-size:29px;letter-spacing:4px;margin:0}
+.hero p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.card{
+  background:linear-gradient(145deg,#101a32,#0a1021);
+  border:1px solid var(--line);border-radius:16px;padding:17px;
+  box-shadow:0 10px 35px #0003;
+}
+.card h3{font-size:13px;letter-spacing:1px;margin:0 0 12px}
+.stat{font-size:25px;color:#8bc8ff;font-weight:bold}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.chatbox{height:48vh;min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px}
+.msg{padding:12px 14px;border-radius:13px;max-width:88%;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#172644;border:1px solid #263e68;align-self:flex-start}
+.user{background:#234d83;align-self:flex-end}
+.controls{display:flex;gap:8px;padding:12px}
+input,textarea{
+  background:#070d1b;border:1px solid #2b3d60;border-radius:10px;
+  color:white;padding:13px;min-width:0;width:100%;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--blue)}
+.action{
+  background:linear-gradient(110deg,#287fe0,#7655d9);color:white;
+  border:0;border-radius:10px;padding:12px 16px;font-weight:bold;
+}
+.secondary{background:#17233c;border:1px solid #304568;color:#c8d9f6;border-radius:10px;padding:10px 13px}
+.list{display:grid;gap:10px;margin-top:15px}
+.item{display:flex;align-items:center;gap:10px;background:#0b1428;padding:13px;border:1px solid var(--line);border-radius:11px;font-size:13px}
+.item span{flex:1;overflow-wrap:anywhere}
+.item.done span{text-decoration:line-through;color:#71819e}
+.item button{background:transparent;border:0;color:#8ebfff;font-size:18px}
+.formrow{display:flex;gap:8px;margin-top:12px}
+.formrow input{flex:1}
+.section-title{font-size:20px;letter-spacing:2px;margin:30px 0 8px}
+.department{min-height:105px}
+.department strong{display:block;margin-bottom:10px;color:#a6ceff}
+footer{text-align:center;color:#52617f;font-size:10px;padding:30px}
+@media(max-width:700px){
+ .app{display:block}
+ .sidebar{width:100%;padding:13px;display:block;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{font-size:19px}
+ .brand small{display:none}
+ .nav{display:flex;overflow-x:auto;margin-top:12px;gap:6px}
+ .nav button{white-space:nowrap;padding:10px;font-size:12px}
+ .status{display:none}
+ main{padding:16px}
+ .orb{width:135px;height:135px}
+ .hero h1{font-size:24px}
+ .grid{gap:9px}
+ .card{padding:13px}
+ .chatbox{height:45vh}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">ORION AI</div>
-<div class="status">● SISTEMA INICIAL</div>
-</header>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ORION AI<small>PERSONAL INTELLIGENCE SYSTEM</small></div>
+  <nav class="nav">
+    <button class="active" data-page="home">⌂ Início</button>
+    <button data-page="chat">◉ Conversar</button>
+    <button data-page="memory">◈ Memória</button>
+    <button data-page="missions">✧ Missões</button>
+    <button data-page="departments">⌘ Departamentos</button>
+  </nav>
+  <div class="status">● SISTEMA OPERACIONAL<br><span style="color:#71819e">ORION CORE • VERSÃO 2.0</span></div>
+</aside>
+
 <main>
-<div class="core"><span>✧</span></div>
-<h1>Olá, sou a ORION.</h1>
-<p class="subtitle">Sua inteligência artificial pessoal está começando.</p>
-<section class="panel">
-<strong>Central de conversação</strong>
-<div id="messages">
-<div class="msg bot">Olá! Estou pronta para começar nossa jornada. Ainda estou na minha versão inicial.</div>
+<div class="topbar">
+  <h2 id="pageTitle">CENTRAL DE COMANDO</h2>
+  <span class="pill">● ONLINE LOCAL</span>
 </div>
-<div class="controls">
-<input id="question" placeholder="Converse comigo..." />
-<button onclick="send()">Enviar</button>
-</div>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="orb"><span>✧</span></div>
+    <h1>EU SOU ORION</h1>
+    <p>Uma nova inteligência está em construção.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>MEMÓRIAS SALVAS</h3><div class="stat" id="memoryCount">0</div><div class="muted">Conhecimentos registrados</div></div>
+    <div class="card"><h3>MISSÕES ATIVAS</h3><div class="stat" id="missionCount">0</div><div class="muted">Tarefas pendentes</div></div>
+  </div>
+  <h3 class="section-title">SISTEMAS</h3>
+  <div class="grid">
+    <div class="card department"><strong>🧠 ORION CORE</strong><div class="muted">Núcleo central da inteligência.</div></div>
+    <div class="card department"><strong>💾 ORION MEMORY</strong><div class="muted">Armazenamento de informações.</div></div>
+    <div class="card department"><strong>🤖 ORION AGENTS</strong><div class="muted">Estrutura para agentes especializados.</div></div>
+    <div class="card department"><strong>🔬 ORION LAB</strong><div class="muted">Espaço para ideias e experimentos.</div></div>
+    <div class="card department"><strong>⚙️ ORION DEV</strong><div class="muted">Área de desenvolvimento.</div></div>
+    <div class="card department"><strong>🚀 ORION EVOLVE</strong><div class="muted">Evolução supervisionada.</div></div>
+  </div>
 </section>
-<section class="panel">
-<strong>Meus departamentos</strong>
-<div class="modules" style="margin-top:14px">
-<div class="module">🧠 ORION CORE</div>
-<div class="module">💾 ORION MEMORY</div>
-<div class="module">🎙️ ORION VOICE</div>
-<div class="module">🤖 ORION AGENTS</div>
-<div class="module">⚙️ ORION DEV</div>
-<div class="module">🔬 ORION LAB</div>
-<div class="module">🚀 ORION EVOLVE</div>
-<div class="module">📊 ORION ADS</div>
-</div>
+
+<section class="page" id="chat">
+  <h3 class="section-title">CENTRAL DE CONVERSAÇÃO</h3>
+  <div class="card">
+    <div class="chatbox" id="messages">
+      <div class="msg bot">Olá! Sou a ORION. Meu sistema local está ativo. Ainda preciso conectar meu modelo de inteligência artificial para conversar de forma avançada.</div>
+    </div>
+    <div class="controls">
+      <input id="question" placeholder="Digite uma mensagem..." autocomplete="off">
+      <button class="action" id="send">Enviar</button>
+    </div>
+    <div style="padding:0 12px 12px;display:flex;gap:8px">
+      <button class="secondary" id="speak">🔊 Ler última resposta</button>
+      <button class="secondary" id="clearChat">Limpar conversa</button>
+    </div>
+  </div>
+  <p class="muted">As conversas ficam salvas neste navegador. Não são enviadas a um modelo de IA nesta versão.</p>
 </section>
+
+<section class="page" id="memory">
+  <h3 class="section-title">MAPA DE MEMÓRIA</h3>
+  <div class="card">
+    <p class="muted">Registre informações para consultar depois. Elas ficam salvas neste aparelho e navegador.</p>
+    <div class="formrow"><input id="memoryInput" placeholder="Ex.: Minha meta é aprender programação"><button class="action" id="saveMemory">Salvar</button></div>
+    <div class="list" id="memoryList"></div>
+  </div>
+</section>
+
+<section class="page" id="missions">
+  <h3 class="section-title">SISTEMA DE MISSÕES</h3>
+  <div class="card">
+    <p class="muted">Crie tarefas e acompanhe seu progresso.</p>
+    <div class="formrow"><input id="missionInput" placeholder="Nova missão..."><button class="action" id="addMission">Criar</button></div>
+    <div class="list" id="missionList"></div>
+  </div>
+</section>
+
+<section class="page" id="departments">
+  <h3 class="section-title">DEPARTAMENTOS</h3>
+  <div class="grid">
+    <div class="card department"><strong>🧠 CORE</strong><div class="muted">Coordenação e identidade do sistema.</div></div>
+    <div class="card department"><strong>💾 MEMORY</strong><div class="muted">Memória local e conhecimento.</div></div>
+    <div class="card department"><strong>🎙️ VOICE</strong><div class="muted">Leitura de respostas em voz alta.</div></div>
+    <div class="card department"><strong>🤖 AGENTS</strong><div class="muted">Futuros agentes especializados.</div></div>
+    <div class="card department"><strong>⚙️ DEV</strong><div class="muted">Futuras ferramentas de programação.</div></div>
+    <div class="card department"><strong>🔬 LAB</strong><div class="muted">Laboratório de ideias.</div></div>
+    <div class="card department"><strong>🚀 EVOLVE</strong><div class="muted">Melhorias com revisão e aprovação.</div></div>
+    <div class="card department"><strong>📊 ADS</strong><div class="muted">Futuras análises de campanhas.</div></div>
+  </div>
+</section>
+<footer>ORION AI • 2.0 • SISTEMA EM DESENVOLVIMENTO</footer>
 </main>
-<footer>ORION AI • VERSÃO 0.1 • PROTÓTIPO</footer>
+</div>
+
 <script>
-function send(){
-const input=document.getElementById('question');
-const area=document.getElementById('messages');
-const value=input.value.trim();
-if(!value)return;
-const user=document.createElement('div');
-user.className='msg user';
-user.textContent=value;
-area.appendChild(user);
-const bot=document.createElement('div');
-bot.className='msg bot';
-bot.textContent='Recebi sua mensagem! Meu cérebro de IA ainda será conectado. Estou em construção.';
-area.appendChild(bot);
-input.value='';
-area.scrollTop=area.scrollHeight;
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+let memories = read("orion_memories", []);
+let missions = read("orion_missions", []);
+let history = read("orion_history", []);
+let lastReply = "";
+
+function updateStats(){
+  $("memoryCount").textContent = memories.length;
+  $("missionCount").textContent = missions.filter(m => !m.done).length;
 }
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $(name).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+  const titles = {home:"CENTRAL DE COMANDO",chat:"CONVERSAÇÃO",memory:"MEMÓRIA",missions:"MISSÕES",departments:"DEPARTAMENTOS"};
+  $("pageTitle").textContent = titles[name];
+}
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+
+function renderChat(){
+  const area = $("messages");
+  area.innerHTML = "";
+  const items = history.length ? history : [{role:"bot",text:"Olá! Sou a ORION. Meu sistema local está ativo. Ainda preciso conectar meu modelo de inteligência artificial para conversar de forma avançada."}];
+  items.forEach(m => {
+    const el = document.createElement("div");
+    el.className = "msg " + (m.role === "user" ? "user" : "bot");
+    el.textContent = m.text;
+    area.appendChild(el);
+  });
+  area.scrollTop = area.scrollHeight;
+  const last = [...items].reverse().find(m => m.role === "bot");
+  lastReply = last ? last.text : "";
+}
+function replyTo(message){
+  const q = message.toLowerCase();
+  if(q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa noite"))
+    return "Olá! Estou aqui. Meu núcleo local está funcionando. O que vamos construir hoje?";
+  if(q.includes("quem é você") || q.includes("quem e voce"))
+    return "Sou a ORION, sua assistente pessoal em desenvolvimento. Minha interface, memória local e sistema de missões já estão funcionando. Meu modelo de IA ainda será conectado.";
+  if(q.includes("missão") || q.includes("missao"))
+    return "Você pode criar e acompanhar suas tarefas na seção Missões. Ainda não executo tarefas autonomamente.";
+  if(q.includes("memória") || q.includes("memoria"))
+    return "Você pode salvar informações na seção Memória. Elas ficam armazenadas neste navegador.";
+  if(q.includes("ajuda"))
+    return "Posso registrar memórias, organizar missões e manter seu histórico local. Para raciocínio avançado, precisamos conectar um modelo de IA.";
+  return "Recebi sua mensagem: \"" + message + "\". Ainda não tenho um modelo de IA conectado para elaborar uma resposta inteligente. Essa será nossa próxima etapa.";
+}
+function sendMessage(){
+  const input = $("question");
+  const value = input.value.trim();
+  if(!value) return;
+  history.push({role:"user",text:value});
+  const answer = replyTo(value);
+  history.push({role:"bot",text:answer});
+  save("orion_history", history);
+  input.value = "";
+  renderChat();
+}
+$("send").addEventListener("click", sendMessage);
+$("question").addEventListener("keydown", e => {if(e.key === "Enter") sendMessage();});
+$("clearChat").addEventListener("click", () => {
+  history = [];
+  save("orion_history", history);
+  renderChat();
+});
+$("speak").addEventListener("click", () => {
+  if(!lastReply) return;
+  if(!("speechSynthesis" in window)){alert("Leitura de voz não disponível neste navegador.");return;}
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(lastReply);
+  utterance.lang = "pt-BR";
+  speechSynthesis.speak(utterance);
+});
+
+function renderMemories(){
+  const list = $("memoryList");
+  list.innerHTML = "";
+  memories.forEach((m,i) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    const text = document.createElement("span");
+    text.textContent = m;
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.setAttribute("aria-label","Excluir memória");
+    del.onclick = () => {memories.splice(i,1);save("orion_memories",memories);renderMemories();updateStats();};
+    row.append(text,del);
+    list.appendChild(row);
+  });
+}
+$("saveMemory").addEventListener("click", () => {
+  const input = $("memoryInput");
+  const value = input.value.trim();
+  if(!value) return;
+  memories.push(value);
+  save("orion_memories",memories);
+  input.value = "";
+  renderMemories();
+  updateStats();
+});
+$("memoryInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("saveMemory").click();});
+
+function renderMissions(){
+  const list = $("missionList");
+  list.innerHTML = "";
+  missions.forEach((m,i) => {
+    const row = document.createElement("div");
+    row.className = "item" + (m.done ? " done" : "");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = m.done;
+    check.style.width = "20px";
+    check.onchange = () => {m.done = check.checked;save("orion_missions",missions);renderMissions();updateStats();};
+    const text = document.createElement("span");
+    text.textContent = m.text;
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.setAttribute("aria-label","Excluir missão");
+    del.onclick = () => {missions.splice(i,1);save("orion_missions",missions);renderMissions();updateStats();};
+    row.append(check,text,del);
+    list.appendChild(row);
+  });
+}
+$("addMission").addEventListener("click", () => {
+  const input = $("missionInput");
+  const value = input.value.trim();
+  if(!value) return;
+  missions.push({text:value,done:false});
+  save("orion_missions",missions);
+  input.value = "";
+  renderMissions();
+  updateStats();
+});
+$("missionInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addMission").click();});
+
+renderChat();
+renderMemories();
+renderMissions();
+updateStats();
 </script>
 </body>
 </html>
+
