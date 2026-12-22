@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050713">
-<title>ORION AI 2.1</title>
+<title>ORION AI 3.0</title>
 
 <style>
 :root {
@@ -17,6 +17,8 @@
   --text:#eaf2ff;
   --muted:#8190ad;
   --line:#202d4b;
+  --green:#65e6b2;
+  --red:#ff7185;
 }
 
 * { box-sizing:border-box; }
@@ -31,13 +33,10 @@ body {
   min-height:100vh;
 }
 
-button,input,textarea { font:inherit; }
+button,input { font:inherit; }
 button { cursor:pointer; }
 
-.app {
-  display:flex;
-  min-height:100vh;
-}
+.app { display:flex; min-height:100vh; }
 
 .sidebar {
   width:245px;
@@ -64,10 +63,7 @@ button { cursor:pointer; }
   margin-top:7px;
 }
 
-.nav {
-  display:grid;
-  gap:9px;
-}
+.nav { display:grid; gap:8px; }
 
 .nav button {
   background:transparent;
@@ -88,7 +84,7 @@ button { cursor:pointer; }
 .status {
   margin-top:auto;
   font-size:12px;
-  color:#65e6b2;
+  color:var(--green);
   line-height:2;
 }
 
@@ -113,7 +109,7 @@ main {
 
 .pill {
   font-size:10px;
-  color:#72e6ba;
+  color:var(--green);
   border:1px solid #28634f;
   padding:7px 10px;
   border-radius:30px;
@@ -166,10 +162,7 @@ main {
 }
 
 @keyframes float {
-  50% {
-    transform:translateY(-8px);
-    box-shadow:0 0 55px #287eff99,0 0 110px #704cff55;
-  }
+  50% { transform:translateY(-8px); }
 }
 
 .hero h1 {
@@ -216,6 +209,20 @@ main {
   line-height:1.6;
 }
 
+.section-title {
+  font-size:20px;
+  letter-spacing:2px;
+  margin:30px 0 8px;
+}
+
+.department { min-height:105px; }
+
+.department strong {
+  display:block;
+  margin-bottom:10px;
+  color:#a6ceff;
+}
+
 .chatbox {
   height:48vh;
   min-height:260px;
@@ -247,13 +254,21 @@ main {
   align-self:flex-end;
 }
 
+.msg img {
+  display:block;
+  max-width:100%;
+  max-height:220px;
+  border-radius:10px;
+  margin-top:8px;
+}
+
 .controls {
   display:flex;
   gap:8px;
   padding:12px;
 }
 
-input,textarea {
+input {
   background:#070d1b;
   border:1px solid #2b3d60;
   border-radius:10px;
@@ -264,9 +279,7 @@ input,textarea {
   outline:none;
 }
 
-input:focus,textarea:focus {
-  border-color:var(--blue);
-}
+input:focus { border-color:var(--blue); }
 
 .action {
   background:linear-gradient(110deg,#287fe0,#7655d9);
@@ -288,6 +301,45 @@ input:focus,textarea:focus {
   color:#c8d9f6;
   border-radius:10px;
   padding:10px 13px;
+}
+
+.chat-status {
+  padding:0 14px 8px;
+  color:#8bc8ff;
+  font-size:11px;
+  min-height:20px;
+}
+
+.tool-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:0 12px 12px;
+}
+
+.upload-preview {
+  display:none;
+  padding:10px 12px;
+  align-items:center;
+  gap:10px;
+}
+
+.upload-preview.visible { display:flex; }
+
+.upload-preview img {
+  width:65px;
+  height:65px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid #385b91;
+}
+
+.upload-info {
+  flex:1;
+  min-width:0;
+  font-size:12px;
+  color:#a9c9ed;
+  overflow-wrap:anywhere;
 }
 
 .list {
@@ -332,25 +384,24 @@ input:focus,textarea:focus {
 
 .formrow input { flex:1; }
 
-.section-title {
-  font-size:20px;
-  letter-spacing:2px;
-  margin:30px 0 8px;
+.studio-card {
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:15px;
 }
 
-.department { min-height:105px; }
+.studio-icon { font-size:30px; }
 
-.department strong {
-  display:block;
-  margin-bottom:10px;
-  color:#a6ceff;
-}
-
-.chat-status {
-  padding:0 14px 8px;
-  color:#8bc8ff;
-  font-size:11px;
-  min-height:20px;
+.notice {
+  background:#101c35;
+  border:1px solid #2c456c;
+  color:#a9c9ed;
+  border-radius:12px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.6;
 }
 
 footer {
@@ -394,7 +445,6 @@ footer {
   .grid { gap:9px; }
   .card { padding:13px; }
   .chatbox { height:45vh; }
-
   .controls { gap:6px; }
   .controls input { font-size:13px; }
   .controls .action { padding:10px; }
@@ -414,15 +464,17 @@ footer {
   <nav class="nav">
     <button class="active" data-page="home">⌂ Início</button>
     <button data-page="chat">◉ Conversar</button>
-    <button data-page="memory">◈ Memória</button>
-    <button data-page="missions">✧ Missões</button>
+    <button data-page="vision">◈ Vision</button>
+    <button data-page="studio">✧ Studio</button>
+    <button data-page="memory">▣ Memória</button>
+    <button data-page="missions">⚡ Missões</button>
     <button data-page="departments">⌘ Departamentos</button>
   </nav>
 
   <div class="status">
     ● SISTEMA OPERACIONAL
     <br>
-    <span style="color:#71819e">ORION CORE • VERSÃO 2.1</span>
+    <span style="color:#71819e">ORION CORE • VERSÃO 3.0</span>
   </div>
 </aside>
 
@@ -434,20 +486,18 @@ footer {
 </div>
 
 <section class="page active" id="home">
-
   <div class="hero">
     <div class="orb"><span>✧</span></div>
     <h1>EU SOU ORION</h1>
-    <p>Uma nova inteligência está em construção.</p>
+    <p>Inteligência, criatividade e possibilidades.</p>
   </div>
 
   <div class="grid">
     <div class="card">
       <h3>MEMÓRIAS SALVAS</h3>
       <div class="stat" id="memoryCount">0</div>
-      <div class="muted">Conhecimentos registrados</div>
+      <div class="muted">Informações registradas</div>
     </div>
-
     <div class="card">
       <h3>MISSÕES ATIVAS</h3>
       <div class="stat" id="missionCount">0</div>
@@ -456,171 +506,213 @@ footer {
   </div>
 
   <h3 class="section-title">SISTEMAS</h3>
-
   <div class="grid">
     <div class="card department">
       <strong>🧠 ORION CORE</strong>
       <div class="muted">Núcleo central da inteligência.</div>
     </div>
-
     <div class="card department">
       <strong>💾 ORION MEMORY</strong>
-      <div class="muted">Armazenamento de informações.</div>
+      <div class="muted">Memória local e conhecimento.</div>
     </div>
-
+    <div class="card department">
+      <strong>👁️ ORION VISION</strong>
+      <div class="muted">Análise de fotos e documentos.</div>
+    </div>
+    <div class="card department">
+      <strong>🎨 ORION STUDIO</strong>
+      <div class="muted">Espaço de criação multimídia.</div>
+    </div>
     <div class="card department">
       <strong>🤖 ORION AGENTS</strong>
-      <div class="muted">Estrutura para agentes especializados.</div>
+      <div class="muted">Agentes especializados.</div>
     </div>
-
-    <div class="card department">
-      <strong>🔬 ORION LAB</strong>
-      <div class="muted">Espaço para ideias e experimentos.</div>
-    </div>
-
-    <div class="card department">
-      <strong>⚙️ ORION DEV</strong>
-      <div class="muted">Área de desenvolvimento.</div>
-    </div>
-
     <div class="card department">
       <strong>🚀 ORION EVOLVE</strong>
       <div class="muted">Evolução supervisionada.</div>
     </div>
   </div>
-
 </section>
 
 <section class="page" id="chat">
-
   <h3 class="section-title">CENTRAL DE CONVERSAÇÃO</h3>
-
   <div class="card">
     <div class="chatbox" id="messages"></div>
-
     <div class="chat-status" id="chatStatus"></div>
 
+    <div class="upload-preview" id="chatPreview">
+      <img id="chatPreviewImage" alt="Imagem selecionada">
+      <div class="upload-info" id="chatPreviewName"></div>
+      <button class="secondary" id="removeChatImage">Remover</button>
+    </div>
+
     <div class="controls">
-      <input
-        id="question"
-        placeholder="Digite uma mensagem..."
-        autocomplete="off"
-      >
+      <input id="question" placeholder="Converse com a ORION..." autocomplete="off">
       <button class="action" id="send">Enviar</button>
     </div>
 
-    <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="secondary" id="speak">🔊 Ler última resposta</button>
+    <div class="tool-row">
+      <button class="secondary" id="attachChat">📎 Anexar foto</button>
+      <button class="secondary" id="speak">🔊 Ler resposta</button>
       <button class="secondary" id="clearChat">Limpar conversa</button>
     </div>
   </div>
-
   <p class="muted">
-    O histórico desta conversa fica salvo neste navegador.
-    As mensagens são enviadas ao núcleo ORION CORE para processamento.
+    O histórico fica salvo neste navegador. As mensagens são processadas pelo ORION CORE.
   </p>
+</section>
 
+<section class="page" id="vision">
+  <h3 class="section-title">ORION VISION</h3>
+  <div class="card">
+    <h3>ANÁLISE INTELIGENTE DE IMAGENS</h3>
+    <p class="muted">
+      Escolha uma foto da galeria e faça uma pergunta sobre ela.
+      A ORION poderá analisar objetos, textos, documentos e outros detalhes visuais
+      quando o núcleo multimodal estiver configurado.
+    </p>
+
+    <input type="file" id="visionFile" accept="image/*" hidden>
+
+    <button class="action" id="chooseVisionImage" style="width:100%">
+      📷 Escolher imagem
+    </button>
+
+    <div class="upload-preview" id="visionPreview">
+      <img id="visionPreviewImage" alt="Prévia da imagem">
+      <div class="upload-info" id="visionPreviewName"></div>
+      <button class="secondary" id="removeVisionImage">Remover</button>
+    </div>
+
+    <div style="margin-top:15px">
+      <input id="visionQuestion" placeholder="Ex.: O que aparece nesta foto?">
+    </div>
+
+    <button class="action" id="analyzeImage" style="width:100%;margin-top:12px">
+      Analisar imagem
+    </button>
+
+    <div class="chat-status" id="visionStatus"></div>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>RESULTADO DA ANÁLISE</h3>
+    <div id="visionResult" class="muted">
+      Nenhuma análise realizada.
+    </div>
+  </div>
+</section>
+
+<section class="page" id="studio">
+  <h3 class="section-title">ORION STUDIO</h3>
+  <p class="muted">Laboratório de criação multimídia.</p>
+
+  <div class="grid">
+    <div class="card studio-card">
+      <div>
+        <div class="studio-icon">🎨</div>
+        <h3>GERAÇÃO DE IMAGENS</h3>
+        <p class="muted">Crie artes, personagens, logotipos e imagens por descrição.</p>
+      </div>
+      <span class="pill">INTEGRAÇÃO PENDENTE</span>
+    </div>
+
+    <div class="card studio-card">
+      <div>
+        <div class="studio-icon">🎬</div>
+        <h3>GERAÇÃO DE VÍDEOS</h3>
+        <p class="muted">Transforme ideias em cenas e vídeos com inteligência artificial.</p>
+      </div>
+      <span class="pill">INTEGRAÇÃO PENDENTE</span>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:15px">
+    O Studio já possui sua área visual. A geração real de imagens e vídeos
+    será conectada a provedores compatíveis, respeitando suas cotas gratuitas.
+  </div>
 </section>
 
 <section class="page" id="memory">
-
   <h3 class="section-title">MAPA DE MEMÓRIA</h3>
-
   <div class="card">
     <p class="muted">
-      Registre informações para consultar depois.
-      Elas ficam salvas neste aparelho e navegador.
+      Registre informações para consultar depois. Elas ficam salvas neste navegador.
     </p>
-
     <div class="formrow">
       <input id="memoryInput" placeholder="Ex.: Minha meta é aprender programação">
       <button class="action" id="saveMemory">Salvar</button>
     </div>
-
     <div class="list" id="memoryList"></div>
   </div>
-
 </section>
 
 <section class="page" id="missions">
-
   <h3 class="section-title">SISTEMA DE MISSÕES</h3>
-
   <div class="card">
     <p class="muted">Crie tarefas e acompanhe seu progresso.</p>
-
     <div class="formrow">
       <input id="missionInput" placeholder="Nova missão...">
       <button class="action" id="addMission">Criar</button>
     </div>
-
     <div class="list" id="missionList"></div>
   </div>
-
 </section>
 
 <section class="page" id="departments">
-
   <h3 class="section-title">DEPARTAMENTOS</h3>
-
   <div class="grid">
     <div class="card department">
       <strong>🧠 CORE</strong>
-      <div class="muted">Coordenação e identidade do sistema.</div>
+      <div class="muted">Coordenação central.</div>
     </div>
-
     <div class="card department">
       <strong>💾 MEMORY</strong>
-      <div class="muted">Memória local e conhecimento.</div>
+      <div class="muted">Memória e conhecimento.</div>
     </div>
-
+    <div class="card department">
+      <strong>👁️ VISION</strong>
+      <div class="muted">Análise visual.</div>
+    </div>
     <div class="card department">
       <strong>🎙️ VOICE</strong>
-      <div class="muted">Leitura de respostas em voz alta.</div>
+      <div class="muted">Leitura de respostas.</div>
     </div>
-
+    <div class="card department">
+      <strong>🎨 STUDIO</strong>
+      <div class="muted">Criação de mídia.</div>
+    </div>
     <div class="card department">
       <strong>🤖 AGENTS</strong>
-      <div class="muted">Futuros agentes especializados.</div>
+      <div class="muted">Agentes especializados.</div>
     </div>
-
     <div class="card department">
       <strong>⚙️ DEV</strong>
-      <div class="muted">Futuras ferramentas de programação.</div>
+      <div class="muted">Desenvolvimento.</div>
     </div>
-
-    <div class="card department">
-      <strong>🔬 LAB</strong>
-      <div class="muted">Laboratório de ideias.</div>
-    </div>
-
     <div class="card department">
       <strong>🚀 EVOLVE</strong>
-      <div class="muted">Melhorias com revisão e aprovação.</div>
-    </div>
-
-    <div class="card department">
-      <strong>📊 ADS</strong>
-      <div class="muted">Futuras análises de campanhas.</div>
+      <div class="muted">Melhorias supervisionadas.</div>
     </div>
   </div>
-
 </section>
 
-<footer>ORION AI • 2.1 • SISTEMA EM DESENVOLVIMENTO</footer>
-
+<footer>ORION AI • 3.0 • PERSONAL INTELLIGENCE SYSTEM</footer>
 </main>
 </div>
+
+<input type="file" id="chatFile" accept="image/*" hidden>
 
 <script>
 "use strict";
 
 const $ = id => document.getElementById(id);
 
+const ORION_URL = "https://orion-core.bh4052635.workers.dev/";
+
 const read = (key, fallback) => {
   try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -644,31 +736,27 @@ if (!Array.isArray(history)) history = [];
 
 let lastReply = "";
 let sending = false;
-
-const ORION_URL = "https://orion-core.bh4052635.workers.dev/";
-
-/* NAVEGAÇÃO */
+let chatImage = null;
+let visionImage = null;
 
 function showPage(name) {
-  const page = $(name);
-  if (!page) return;
+  if (!$("page-" + name) && !$(name)) return;
 
   document.querySelectorAll(".page").forEach(p => {
     p.classList.remove("active");
   });
 
-  page.classList.add("active");
+  $(name).classList.add("active");
 
   document.querySelectorAll(".nav button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === name
-    );
+    button.classList.toggle("active", button.dataset.page === name);
   });
 
   const titles = {
     home:"CENTRAL DE COMANDO",
     chat:"CONVERSAÇÃO",
+    vision:"ORION VISION",
+    studio:"ORION STUDIO",
     memory:"MEMÓRIA",
     missions:"MISSÕES",
     departments:"DEPARTAMENTOS"
@@ -678,21 +766,36 @@ function showPage(name) {
 }
 
 document.querySelectorAll(".nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
-
-/* ESTATÍSTICAS */
 
 function updateStats() {
   $("memoryCount").textContent = memories.length;
-
-  $("missionCount").textContent =
-    missions.filter(m => !m.done).length;
+  $("missionCount").textContent = missions.filter(m => !m.done).length;
 }
 
-/* CHAT */
+function setChatStatus(text) {
+  $("chatStatus").textContent = text;
+}
+
+function addMessage(role, text, imageUrl = null) {
+  const element = document.createElement("div");
+  element.className = "msg " + role;
+
+  const content = document.createElement("div");
+  content.textContent = text;
+  element.appendChild(content);
+
+  if (imageUrl) {
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = "Imagem enviada";
+    element.appendChild(image);
+  }
+
+  $("messages").appendChild(element);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
 
 function renderChat() {
   const area = $("messages");
@@ -702,138 +805,204 @@ function renderChat() {
     ? history
     : [{
         role:"bot",
-        text:"Olá! Sou a ORION. Meu núcleo está pronto para receber sua mensagem."
+        text:"Olá! Sou a ORION. Como posso ajudar?"
       }];
 
   items.forEach(message => {
-    const element = document.createElement("div");
-
-    element.className =
-      "msg " + (message.role === "user" ? "user" : "bot");
-
-    element.textContent = message.text || "";
-
-    area.appendChild(element);
+    addMessage(
+      message.role === "user" ? "user" : "bot",
+      message.text || ""
+    );
   });
 
-  area.scrollTop = area.scrollHeight;
-
-  const last = [...items]
-    .reverse()
-    .find(message => message.role === "bot");
-
+  const last = [...items].reverse().find(m => m.role === "bot");
   lastReply = last ? last.text : "";
 }
 
-function setChatStatus(message) {
-  $("chatStatus").textContent = message;
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const result = String(reader.result);
+      resolve(result.split(",")[1]);
+    };
+
+    reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function prepareImage(file) {
+  if (!file) return null;
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Escolha um arquivo de imagem.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("A imagem deve ter no máximo 5 MB.");
+  }
+
+  return {
+    mimeType:file.type,
+    data:await fileToBase64(file),
+    name:file.name
+  };
+}
+
+function showPreview(prefix, file) {
+  const box = $(prefix + "Preview");
+  const image = $(prefix + "PreviewImage");
+  const name = $(prefix + "PreviewName");
+
+  image.src = URL.createObjectURL(file);
+  name.textContent = file.name;
+  box.classList.add("visible");
+}
+
+function clearChatImage() {
+  chatImage = null;
+  $("chatFile").value = "";
+  $("chatPreview").classList.remove("visible");
+  $("chatPreviewImage").removeAttribute("src");
+}
+
+function clearVisionImage() {
+  visionImage = null;
+  $("visionFile").value = "";
+  $("visionPreview").classList.remove("visible");
+  $("visionPreviewImage").removeAttribute("src");
+}
+
+$("attachChat").addEventListener("click", () => $("chatFile").click());
+
+$("chatFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    chatImage = await prepareImage(file);
+    showPreview("chat", file);
+    setChatStatus("Imagem preparada. Escreva uma pergunta sobre ela.");
+  } catch(error) {
+    setChatStatus(error.message);
+    clearChatImage();
+  }
+});
+
+$("removeChatImage").addEventListener("click", clearChatImage);
+
+$("chooseVisionImage").addEventListener("click", () => $("visionFile").click());
+
+$("visionFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    visionImage = await prepareImage(file);
+    showPreview("vision", file);
+    $("visionStatus").textContent = "Imagem preparada para análise.";
+  } catch(error) {
+    $("visionStatus").textContent = error.message;
+    clearVisionImage();
+  }
+});
+
+$("removeVisionImage").addEventListener("click", clearVisionImage);
+
+async function callOrion(message, image = null) {
+  const response = await fetch(ORION_URL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      message,
+      history:history.slice(-20).map(item => ({
+        role:item.role === "bot" ? "model" : "user",
+        text:item.text || ""
+      })),
+      image:image ? {
+        mimeType:image.mimeType,
+        data:image.data
+      } : null
+    })
+  });
+
+  const raw = await response.text();
+  let data;
+
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error("O núcleo retornou uma resposta inválida.");
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.error || data.details || "Erro HTTP " + response.status
+    );
+  }
+
+  if (!data.reply || typeof data.reply !== "string") {
+    throw new Error("O núcleo não retornou uma resposta válida.");
+  }
+
+  return data.reply;
 }
 
 async function sendMessage() {
   if (sending) return;
 
-  const input = $("question");
-  const button = $("send");
-  const value = input.value.trim();
+  const value = $("question").value.trim();
+  if (!value && !chatImage) return;
 
-  if (!value) return;
+  if (chatImage && !value) {
+    $("question").value = "Analise esta imagem e descreva o que você vê.";
+  }
+
+  const message = $("question").value.trim();
 
   sending = true;
-  button.disabled = true;
-  button.textContent = "Enviando...";
-  setChatStatus("ORION está processando sua mensagem...");
+  $("send").disabled = true;
+  $("send").textContent = "Enviando...";
+  setChatStatus("ORION está processando...");
 
-  const previousHistory = history
-    .slice(-20)
-    .map(item => ({
-      role: item.role === "bot" ? "model" : "user",
-      text: String(item.text || "")
-    }));
+  const selectedImage = chatImage;
 
-  history.push({
-    role:"user",
-    text:value
-  });
+  history.push({role:"user",text:message});
+  addMessage("user", message, selectedImage
+    ? $("chatPreviewImage").src
+    : null);
 
-  input.value = "";
-  renderChat();
+  $("question").value = "";
+  clearChatImage();
 
   try {
-    const response = await fetch(ORION_URL, {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        message:value,
-        history:previousHistory
-      })
-    });
+    const reply = await callOrion(message, selectedImage);
 
-    const raw = await response.text();
-
-    let data;
-
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error(
-        "O núcleo retornou uma resposta que não é JSON. Verifique o Worker."
-      );
-    }
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || "Erro HTTP " + response.status
-      );
-    }
-
-    if (!data.reply || typeof data.reply !== "string") {
-      throw new Error(
-        data.error || "O núcleo não retornou uma resposta da IA."
-      );
-    }
-
-    history.push({
-      role:"bot",
-      text:data.reply
-    });
-
-    lastReply = data.reply;
-
-    setChatStatus("ORION CORE conectado.");
+    history.push({role:"bot",text:reply});
+    lastReply = reply;
+    setChatStatus("Resposta recebida pelo ORION CORE.");
 
   } catch(error) {
-    console.error("Erro ORION:", error);
+    console.error("ORION:", error);
 
-    let message = error.message || "Erro desconhecido.";
-
-    if (
-      error instanceof TypeError &&
-      message.toLowerCase().includes("fetch")
-    ) {
-      message =
-        "Não foi possível acessar o núcleo. Verifique a conexão, o endereço e o CORS do Worker.";
-    }
+    const detail = error.message || "Erro desconhecido.";
 
     history.push({
       role:"bot",
-      text:"Não consegui concluir sua solicitação.\n\nDetalhes: " + message
+      text:"Não consegui concluir sua solicitação.\n\nDetalhes: " + detail
     });
 
     setChatStatus("Falha na comunicação com ORION CORE.");
-
   } finally {
     save("orion_history", history);
     renderChat();
-
     sending = false;
-    button.disabled = false;
-    button.textContent = "Enviar";
+    $("send").disabled = false;
+    $("send").textContent = "Enviar";
   }
 }
-
-/* EVENTOS DO CHAT */
 
 $("send").addEventListener("click", sendMessage);
 
@@ -844,9 +1013,35 @@ $("question").addEventListener("keydown", event => {
   }
 });
 
+$("analyzeImage").addEventListener("click", async () => {
+  if (!visionImage) {
+    $("visionStatus").textContent = "Primeiro escolha uma imagem.";
+    return;
+  }
+
+  const question = $("visionQuestion").value.trim()
+    || "Analise esta imagem detalhadamente e descreva o que você vê.";
+
+  $("analyzeImage").disabled = true;
+  $("analyzeImage").textContent = "Analisando...";
+  $("visionStatus").textContent = "Enviando imagem ao ORION CORE...";
+  $("visionResult").textContent = "Aguardando análise...";
+
+  try {
+    const reply = await callOrion(question, visionImage);
+    $("visionResult").textContent = reply;
+    $("visionStatus").textContent = "Análise concluída.";
+  } catch(error) {
+    $("visionResult").textContent = "Não foi possível analisar a imagem: " + error.message;
+    $("visionStatus").textContent = "Falha na análise.";
+  } finally {
+    $("analyzeImage").disabled = false;
+    $("analyzeImage").textContent = "Analisar imagem";
+  }
+});
+
 $("clearChat").addEventListener("click", () => {
   if (sending) return;
-
   history = [];
   save("orion_history", history);
   setChatStatus("Conversa limpa.");
@@ -868,17 +1063,16 @@ $("speak").addEventListener("click", () => {
 
   const utterance = new SpeechSynthesisUtterance(lastReply);
   utterance.lang = "pt-BR";
-
   speechSynthesis.speak(utterance);
 });
 
-/* MEMÓRIAS */
+/* MEMÓRIA */
 
 function renderMemories() {
   const list = $("memoryList");
   list.innerHTML = "";
 
-  memories.forEach((memory, index) => {
+  memories.forEach((memory,index) => {
     const row = document.createElement("div");
     row.className = "item";
 
@@ -904,22 +1098,17 @@ function renderMemories() {
 $("saveMemory").addEventListener("click", () => {
   const input = $("memoryInput");
   const value = input.value.trim();
-
   if (!value) return;
 
   memories.push(value);
   save("orion_memories",memories);
-
   input.value = "";
-
   renderMemories();
   updateStats();
 });
 
 $("memoryInput").addEventListener("keydown",event => {
-  if (event.key === "Enter") {
-    $("saveMemory").click();
-  }
+  if (event.key === "Enter") $("saveMemory").click();
 });
 
 /* MISSÕES */
@@ -930,9 +1119,7 @@ function renderMissions() {
 
   missions.forEach((mission,index) => {
     const row = document.createElement("div");
-
-    row.className =
-      "item" + (mission.done ? " done" : "");
+    row.className = "item" + (mission.done ? " done" : "");
 
     const check = document.createElement("input");
     check.type = "checkbox";
@@ -968,26 +1155,17 @@ function renderMissions() {
 $("addMission").addEventListener("click", () => {
   const input = $("missionInput");
   const value = input.value.trim();
-
   if (!value) return;
 
-  missions.push({
-    text:value,
-    done:false
-  });
-
+  missions.push({text:value,done:false});
   save("orion_missions",missions);
-
   input.value = "";
-
   renderMissions();
   updateStats();
 });
 
 $("missionInput").addEventListener("keydown",event => {
-  if (event.key === "Enter") {
-    $("addMission").click();
-  }
+  if (event.key === "Enter") $("addMission").click();
 });
 
 /* INICIALIZAÇÃO */
@@ -1000,4 +1178,3 @@ updateStats();
 </script>
 </body>
 </html>
-
